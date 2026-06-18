@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安心买车 · 产品解决方案 | 灵犀平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F3; --surface:#FFFFFF; --surface-2:#F7FAF9;
+  --ink:#14201E; --ink-2:#3B4644; --muted:#76817D;
+  --line:#E4EBE8; --line-2:#EEF2F0;
+  --teal:#0D5C56; --teal-600:#0A4B46; --teal-300:#15857C; --teal-tint:#E5F1EF;
+  --gold:#C98A1E; --gold-tint:#FAF0D9; --gold-ink:#7E5610;
+  --green:#1E9D6B; --green-tint:#E3F4ED;
+  --platform:#2E4A57; --dealer:#A96A40; --insurer:#6A5B8C;
+  --r:14px; --r-lg:22px;
+  --sh-sm:0 1px 2px rgba(20,40,36,.05),0 1px 3px rgba(20,40,36,.05);
+  --sh-md:0 8px 24px rgba(20,40,36,.08);
+  --sh-phone:0 34px 60px -22px rgba(10,42,38,.40),0 14px 30px -14px rgba(10,42,38,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+}
+.num,.lat{font-family:"Manrope","PingFang SC",sans-serif;font-feature-settings:"tnum"}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Masthead ---------- */
+.mast{
+  background:
+    radial-gradient(120% 130% at 88% -10%, rgba(201,138,30,.20), transparent 55%),
+    radial-gradient(120% 130% at 0% 0%, rgba(21,133,124,.30), transparent 50%),
+    linear-gradient(160deg,#0E625B 0%, #0A4B46 60%, #083B37 100%);
+  color:#EAF4F2; position:relative; overflow:hidden;
+}
+.mast::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;opacity:.5;pointer-events:none}
+.mast__in{position:relative;padding:46px 0 40px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+.brand__logo{width:46px;height:46px;flex:none}
+.brand__name{font-size:18px;font-weight:700;letter-spacing:.5px}
+.brand__sub{font-size:12px;color:rgba(234,244,242,.62);letter-spacing:.18em;text-transform:uppercase}
+.mast h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.5px;line-height:1.12}
+.mast h1 b{color:#F4C66A;font-weight:800}
+.mast__desc{margin-top:16px;max-width:640px;font-size:15.5px;color:rgba(234,244,242,.82)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip-meta{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px)}
+.chip-meta b{color:#fff;font-weight:600}
+.chip-meta span{color:rgba(234,244,242,.66)}
+
+/* ---------- Notice ---------- */
+.notice{background:var(--gold-tint);border-bottom:1px solid #EAD9AE}
+.notice__in{padding:13px 0;display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--gold-ink)}
+.notice .ic{font-size:18px;margin-top:1px;flex:none}
+
+/* ---------- Sections ---------- */
+.block{padding:60px 0;border-top:1px solid var(--line)}
+.block:first-of-type{border-top:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-300)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--teal-300);border-radius:2px}
+.h2{font-size:26px;font-weight:750;letter-spacing:-.3px;margin:14px 0 8px}
+.lead{color:var(--muted);font-size:15px;max-width:680px}
+
+/* ---------- Roles ---------- */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.role::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--rc,var(--teal))}
+.role__ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--rct,var(--teal-tint));color:var(--rc,var(--teal));font-size:22px;margin-bottom:14px}
+.role h3{font-size:16px;font-weight:700}
+.role .tag{font-size:11.5px;color:var(--muted);font-weight:500}
+.role ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.role li{font-size:13px;color:var(--ink-2);display:flex;gap:8px;align-items:flex-start}
+.role li .ic{color:var(--rc,var(--teal));font-size:15px;margin-top:2px;flex:none}
+
+.r-cust{--rc:var(--teal);--rct:var(--teal-tint)}
+.r-plat{--rc:var(--platform);--rct:#E7EDF0}
+.r-deal{--rc:var(--dealer);--rct:#F6ECE3}
+.r-ins{--rc:var(--insurer);--rct:#EEEAF4}
+
+/* ---------- Linear stepper ---------- */
+.journey{display:flex;align-items:stretch;gap:0;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px;box-shadow:var(--sh-sm);overflow-x:auto}
+.jstep{flex:1;min-width:150px;display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:16px;position:relative}
+.jstep:not(:last-child)::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:1px;height:38px;background:var(--line)}
+.jstep__no{width:30px;height:30px;flex:none;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.jstep__ic{font-size:20px;color:var(--teal);flex:none}
+.jstep b{font-size:14.5px;font-weight:700;display:block}
+.jstep span{font-size:11.5px;color:var(--muted)}
+
+/* ---------- Swimlane ---------- */
+.flow-shell{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm);overflow:hidden}
+.flow-scroll{overflow-x:auto}
+.lane-grid{min-width:1000px;display:grid;grid-template-columns:130px repeat(4,1fr)}
+.lg-corner{background:var(--surface-2);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ph-head{padding:16px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:var(--surface-2);display:flex;align-items:center;gap:11px}
+.ph-head:last-child{border-right:none}
+.ph-head .n{width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.ph-head b{font-size:14px;font-weight:700}
+.ph-head span{font-size:11px;color:var(--muted);display:block}
+.lane-label{padding:16px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line-2);display:flex;flex-direction:column;justify-content:center;gap:5px;background:var(--surface-2)}
+.lane-label .dot{width:11px;height:11px;border-radius:4px;background:var(--lc)}
+.lane-label b{font-size:13.5px;font-weight:700}
+.lane-label span{font-size:10.5px;color:var(--muted)}
+.lane-row:last-child .lane-label,.lane-row:last-child .cell{border-bottom:none}
+.cell{border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.cell:last-child{border-right:none}
+.cell--empty{background:repeating-linear-gradient(135deg,#FbFcFb,#FbFcFb 9px,#F4F7F6 9px,#F4F7F6 18px)}
+.lane-c{--lc:var(--teal)} .lane-p{--lc:var(--platform)} .lane-d{--lc:var(--dealer)} .lane-i{--lc:var(--insurer)}
+
+.step{border:1px solid var(--line);border-left:3px solid var(--lc);border-radius:11px;padding:11px 12px 11px 13px;background:#fff;position:relative;transition:transform .15s ease,box-shadow .15s ease}
+.step:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+.step__no{position:absolute;top:-8px;left:11px;background:var(--lc);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:7px;letter-spacing:.04em}
+.step b{font-size:13px;font-weight:650;display:block;margin-top:4px;color:var(--ink)}
+.step p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.step .flag{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px}
+.flag--hidden{background:#F0EBF7;color:var(--insurer)}
+.flag--see{background:var(--teal-tint);color:var(--teal)}
+.flag--gold{background:var(--gold-tint);color:var(--gold-ink)}
+
+.flow-legend{display:flex;flex-wrap:wrap;gap:18px;padding:16px 20px;border-top:1px solid var(--line);background:var(--surface-2);font-size:12px;color:var(--muted)}
+.flow-legend .item{display:flex;align-items:center;gap:7px}
+.flow-legend .sw{width:14px;height:14px;border-radius:4px}
+
+/* ---------- Screens / phones ---------- */
+.node{margin-top:42px}
+.node:first-of-type{margin-top:30px}
+.node__head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.node__idx{width:38px;height:38px;flex:none;border-radius:11px;background:var(--teal);color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center}
+.node__head h3{font-size:19px;font-weight:750}
+.node__head p{font-size:13.5px;color:var(--muted);margin-top:3px;max-width:760px}
+.phones{display:flex;flex-wrap:wrap;gap:34px 30px;justify-content:flex-start}
+.ph-wrap{display:flex;flex-direction:column;align-items:center;width:300px}
+.cap{margin-top:16px;text-align:center;max-width:280px}
+.cap b{font-size:13.5px;font-weight:700;display:block}
+.cap span{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.5}
+.cap .ctag{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+.ctag--see{background:var(--teal-tint);color:var(--teal)}
+
+/* phone frame */
+.phone{width:300px;flex:none;background:#0B1B19;border-radius:42px;padding:9px;box-shadow:var(--sh-phone)}
+.screen{height:648px;background:var(--surface);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12.5px;font-weight:600}
+.sb__r{display:flex;align-items:center;gap:6px}
+.sb__r .ic{font-size:15px}
+.nav{height:46px;flex:none;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid var(--line-2);gap:8px}
+.nav .ic{font-size:20px;color:var(--ink)}
+.nav b{font-size:15px;font-weight:650}
+.nav .right{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sc::-webkit-scrollbar{width:0}
+.bar{flex:none;padding:12px 16px 8px;border-top:1px solid var(--line-2);background:#fff}
+.home{height:22px;flex:none;display:flex;align-items:flex-start;justify-content:center}
+.home::after{content:"";width:118px;height:5px;border-radius:5px;background:#0B1B19;opacity:.85;margin-top:5px}
+
+/* phone components */
+.pad{padding:18px 16px}
+.btn{width:100%;border:none;border-radius:13px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn--pri{background:var(--teal);color:#fff;box-shadow:0 8px 18px -8px rgba(13,92,86,.7)}
+.btn--gold{background:linear-gradient(135deg,#D89A2C,#C98A1E);color:#fff}
+.btn--ghost{background:#fff;color:var(--teal);border:1.4px solid var(--teal)}
+.btn--block+.btn--block{margin-top:10px}
+.link{color:var(--teal);font-size:13px;font-weight:600}
+.center{text-align:center}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh-sm)}
+.card+.card{margin-top:13px}
+.card__hd{display:flex;align-items:center;gap:9px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line-2)}
+.card__hd .ic{font-size:18px;color:var(--teal)}
+.card__hd b{font-size:14px;font-weight:700}
+.card__hd .badge{margin-left:auto;font-size:10.5px;color:var(--muted);background:var(--surface-2);padding:3px 8px;border-radius:6px}
+
+.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;padding:7px 0}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:600;color:var(--ink);text-align:right}
+.kv .v.big{font-size:18px}
+
+.field{padding:13px 0;border-bottom:1px solid var(--line-2)}
+.field:last-child{border-bottom:none}
+.field .lbl{font-size:11.5px;color:var(--muted);display:block;margin-bottom:5px}
+.field .val{font-size:15px;font-weight:600}
+.field .ph{font-size:15px;color:#B7C0BD}
+
+.docrow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.docrow:last-child{border-bottom:none}
+.docrow__ic{width:38px;height:38px;flex:none;border-radius:10px;background:var(--teal-tint);color:var(--teal);display:grid;place-items:center;font-size:19px}
+.docrow b{font-size:13.5px;font-weight:650;display:block}
+.docrow span{font-size:11.5px;color:var(--muted)}
+.docrow .st{margin-left:auto;display:flex;align-items:center;gap:5px}
+
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip--pend{background:var(--gold-tint);color:var(--gold-ink)}
+.chip--done{background:var(--green-tint);color:var(--green)}
+.chip--live{background:var(--teal-tint);color:var(--teal)}
+.chip--wait{background:#EDF0EF;color:var(--muted)}
+
+.checkbox{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.checkbox .box{width:18px;height:18px;flex:none;border-radius:6px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.checkbox .box.off{background:#fff;border:1.6px solid #C5CECB}
+.checkbox a{color:var(--teal);font-weight:600}
+
+.reassure{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--gold-tint),#FCF6E6);border:1px solid #EAD9AE;border-radius:14px;padding:13px 14px;margin:14px 0}
+.reassure .ic{font-size:24px;color:var(--gold)}
+.reassure b{font-size:13.5px;font-weight:700;color:var(--gold-ink);display:block}
+.reassure span{font-size:11.5px;color:#9A7325}
+.reassure .amt{margin-left:auto;font-size:20px;font-weight:800;color:var(--gold-ink)}
+
+.hint{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.hint .ic{font-size:15px;color:var(--teal);margin-top:1px;flex:none}
+
+/* hero login */
+.login-hero{padding:30px 22px 18px;text-align:center}
+.login-hero .logo{width:62px;height:62px;margin:0 auto 16px;filter:drop-shadow(0 8px 16px rgba(13,92,86,.25))}
+.login-hero h2{font-size:23px;font-weight:800;letter-spacing:-.3px}
+.login-hero p{font-size:13.5px;color:var(--muted);margin-top:7px}
+.login-art{height:120px;margin:18px 0 4px;border-radius:18px;background:
+  radial-gradient(90% 120% at 50% 0%, var(--teal-tint), transparent 70%),
+  linear-gradient(180deg,#F3F9F8,#Fff);
+  display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line-2)}
+.login-art .ic{font-size:60px;color:var(--teal);opacity:.9}
+.phone-num{text-align:center;margin:18px 0 6px}
+.phone-num .n{font-size:24px;font-weight:800;letter-spacing:.04em}
+.phone-num .t{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* face scan */
+.facebox{height:150px;border-radius:16px;border:1.6px dashed var(--teal);background:var(--teal-tint);display:grid;place-items:center;position:relative;margin:6px 0}
+.facebox .ic{font-size:58px;color:var(--teal)}
+.facebox .ring{position:absolute;width:108px;height:108px;border-radius:50%;border:2px solid rgba(13,92,86,.35)}
+
+/* signature */
+.sign-doc{font-size:12px;color:var(--muted);margin-bottom:10px}
+.sign-doc b{color:var(--ink);font-weight:700}
+.sign-pad{height:165px;border:1.6px dashed #C7D0CD;border-radius:14px;background:repeating-linear-gradient(0deg,#fff,#fff 26px,#F3F6F5 26px,#F3F6F5 27px);position:relative;display:grid;place-items:center}
+.sign-pad svg{width:150px;height:60px}
+.sign-pad .ph{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:#AEB8B5}
+.sign-tools{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.sign-tools .link{font-size:12.5px}
+
+/* benefit hero */
+.bhero{background:linear-gradient(150deg,#0E625B,#0A4B46);color:#EAF4F2;padding:22px 18px 20px;position:relative;overflow:hidden}
+.bhero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(244,198,106,.32),transparent 70%)}
+.bhero .lbl{font-size:12px;color:rgba(234,244,242,.7);position:relative}
+.bhero .total{font-size:38px;font-weight:800;margin-top:4px;position:relative}
+.bhero .total .c{font-size:20px;font-weight:700;opacity:.85}
+.bhero .st{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;background:rgba(244,198,106,.18);color:#F4C66A;padding:5px 11px;border-radius:999px;position:relative}
+
+.timeline{padding:16px 18px;background:var(--surface-2);border-bottom:1px solid var(--line-2)}
+.tl{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.tl:last-child{padding-bottom:0}
+.tl:not(:last-child)::before{content:"";position:absolute;left:8px;top:20px;bottom:-2px;width:2px;background:var(--line)}
+.tl.done:not(:last-child)::before{background:var(--green)}
+.tl__dot{width:18px;height:18px;flex:none;border-radius:50%;border:2px solid var(--line);background:#fff;margin-top:1px;display:grid;place-items:center}
+.tl.done .tl__dot{background:var(--green);border-color:var(--green);color:#fff;font-size:10px}
+.tl.now .tl__dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 4px var(--gold-tint)}
+.tl b{font-size:13px;font-weight:650;display:block}
+.tl span{font-size:11px;color:var(--muted)}
+
+.benefit{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.benefit:last-child{border-bottom:none}
+.benefit__ic{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--gold-tint);color:var(--gold)}
+.benefit__ic.teal{background:var(--teal-tint);color:var(--teal)}
+.benefit .mid b{font-size:13.5px;font-weight:650;display:block}
+.benefit .mid span{font-size:11.5px;color:var(--muted)}
+.benefit .end{margin-left:auto;text-align:right}
+.benefit .end .v{font-size:15px;font-weight:800;display:block;margin-bottom:4px}
+
+.detail-amt{text-align:center;padding:8px 0 16px}
+.detail-amt .v{font-size:40px;font-weight:800;color:var(--teal)}
+.detail-amt .v .c{font-size:22px}
+.detail-amt .chip{margin-top:8px}
+
+.note-block{background:var(--surface-2);border-radius:12px;padding:13px 14px;font-size:12px;color:var(--ink-2);line-height:1.65}
+.note-block b{display:block;font-size:12.5px;margin-bottom:5px;color:var(--ink)}
+
+/* footer */
+.foot{background:#0A322E;color:rgba(234,244,242,.7);padding:30px 0;font-size:12.5px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.foot b{color:#EAF4F2}
+
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .block{padding:44px 0}
+  .phones{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== SVG sprite ===== -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-signal" viewBox="0 0 24 24"><rect x="3" y="15" width="3" height="6" rx="1" fill="currentColor"/><rect x="8.5" y="11" width="3" height="10" rx="1" fill="currentColor"/><rect x="14" y="7" width="3" height="14" rx="1" fill="currentColor"/><rect x="19.5" y="3" width="3" height="18" rx="1" fill="currentColor" opacity=".4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 13a10 10 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 16.5a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="20" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-batt" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="10" width="11" height="5" rx="1" fill="currentColor"/><rect x="20.5" y="11" width="2" height="3" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c.6-4 3.8-6 7.5-6s6.9 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3h7l4.5 4.5V21h-11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 13h7M8.5 16.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 13l1.6-4.4A2 2 0 0 1 7.5 7.3h9a2 2 0 0 1 1.9 1.3L20 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13h18v4.2a1 1 0 0 1-1 1h-1.6v1.3M5.6 18.2v1.3M4 18.2h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="16" r="1.1" fill="currentColor"/><circle cx="16.5" cy="16" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7.5h18V10H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V20" stroke="currentColor" stroke-width="2"/><path d="M12 7.5C10.5 3.5 6 4.8 8 7.5M12 7.5C13.5 3.5 18 4.8 16 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15.3" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6.2c0 5.4-3.5 8.6-8 10-4.5-1.4-8-4.6-8-10V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/><path d="M9 15c1.6 1.4 4.4 1.4 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.2c0-1.2 1.1-1.7 2.5-1.7s2.5.6 2.5 1.8-1.1 1.6-2.5 1.6-2.5.5-2.5 1.7 1.1 1.8 2.5 1.8 2.5-.6 2.5-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.2 5l-6 6 2.2 2.2 6-6a4 4 0 0 0 5-5.2l-2.4 2.4-2.2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M7 21L9 3M17 21L15 3M12 5v2M12 11v2M12 17v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ===== Masthead ===== -->
+<header class="mast">
+  <div class="wrap mast__in">
+    <div class="brand">
+      <svg class="brand__logo" viewBox="0 0 48 48">
+        <path d="M24 3 L41 9 V22 C41 34 34 42 24 45.5 C14 42 7 34 7 22 V9 Z" fill="rgba(255,255,255,.10)" stroke="#F4C66A" stroke-width="1.6"/>
+        <path d="M15.5 23.5 l6 6 l11 -13" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand__name">安心买车</div>
+        <div class="brand__sub">Lingxi Platform</div>
+      </div>
+    </div>
+    <h1>“安心买车”<b>产品解决方案</b></h1>
+    <p class="mast__desc">面向购车用户的一站式电子签约与权益发放方案：以“注册登录→ 签约→ 交车 → 权益”四步贯穿，理赔结算在后台静默完成，用户端只感知到“安心”与“到账”。</p>
+    
+  </div>
+</header>
+
+<!-- ===== Notice ===== -->
+<div class="notice">
+  <div class="wrap notice__in">
+    <svg class="ic"><use href="#i-info"/></svg>
+    <div>文中权益的<b>具体金额、权益项与到账规则</b>（如 ¥3,000、购车补贴、保养礼包等）均为<b>示例占位数据</b>，仅用于演示页面结构。实际以具体业务规则为准</div>
+  </div>
+</div>
+
+<main>
+
+<!-- ===== Roles ===== -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">角色与职责</span>
+    <h2 class="h2">四方协同，一条主线</h2>
+    <p class="lead">客户全程在 H5/小程序内完成所有可感知操作；平台负责签约、存证与单据归集；4S店负责单据来源与实物交付；保险公司在后台完成理赔与放款。</p>
+
+    <div class="roles">
+      <div class="role r-cust">
+        <div class="role__ic"><svg class="ic"><use href="#i-user"/></svg></div>
+        <h3>C端客户</h3>
+        <div class="tag">购车用户 · 唯一可见前台</div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>一键注册 / 登录</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>查看并签署各类单据</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>确认交车</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>查看权益发放与详情</li>
+        </ul>
+      </div>
+      <div class="role r-plat">
+        <div class="role__ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <h3>安心买车（灵犀）</h3>
+        <div class="tag">签约中台 · 流程编排</div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>账户与订单关联</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>实名核验、电子签约存证</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>单据归集与自动提交理赔</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>权益状态同步</li>
+        </ul>
+      </div>
+      <div class="role r-deal">
+        <div class="role__ic"><svg class="ic"><use href="#i-car"/></svg></div>
+        <h3>4S店</h3>
+        <div class="tag">单据来源 · 实物交付</div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>录入购车订单</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>上传销售合票</li>
+           <li><svg class="ic"><use href="#i-check"/></svg>单证签章</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>开具发票并上传</li>
+        </ul>
+      </div>
+      <div class="role r-ins">
+        <div class="role__ic"><svg class="ic"><use href="#i-coin"/></svg></div>
+        <h3>保险公司</h3>
+        <div class="tag">后台结算 · 客户不可见</div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>受理理赔申请</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>审核单据与发票</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>放款 / 权益资金结算</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Business flow ===== -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">业务流程图</span>
+    <h2 class="h2">用户旅程与跨角色泳道</h2>
+    <p class="lead">上方为用户视角的四步主线；下方泳道图按角色拆解全链路，数字代表流程先后顺序。带“客户不可见”标记的环节在后台静默运行。</p>
+
+    <!-- linear journey -->
+    <div class="journey">
+      <a class="jstep" href="#node1"><span class="jstep__no">1</span><svg class="ic jstep__ic"><use href="#i-user"/></svg><span><b>注册登录</b><span>一键进入</span></span></a>
+      <a class="jstep" href="#node2"><span class="jstep__no">2</span><svg class="ic jstep__ic"><use href="#i-doc"/></svg><span><b>合同签署</b><span>实名 + 电子签</span></span></a>
+      <a class="jstep" href="#node3"><span class="jstep__no">3</span><svg class="ic jstep__ic"><use href="#i-car"/></svg><span><b>确认交车</b><span>签确认提车单</span></span></a>
+      <a class="jstep" href="#node4"><span class="jstep__no">4</span><svg class="ic jstep__ic"><use href="#i-gift"/></svg><span><b>权益发放</b><span>待发放 / 已到账</span></span></a>
+    </div>
+
+    <!-- swimlane -->
+    <div class="flow-shell">
+      <div class="flow-scroll">
+        <div class="lane-grid">
+          <!-- header row -->
+          <div class="lg-corner"></div>
+          <div class="ph-head"><span class="n">1</span><span><b>注册登录</b><span>进入与建档</span></span></div>
+          <div class="ph-head"><span class="n">2</span><span><b>合同签署</b><span>实名 + 签约</span></span></div>
+          <div class="ph-head"><span class="n">3</span><span><b>确认交车</b><span>交付与归集</span></span></div>
+          <div class="ph-head"><span class="n">4</span><span><b>权益发放</b><span>结算与到账</span></span></div>
+
+          <!-- C端客户 -->
+          <div class="lane-row" style="display:contents">
+            <div class="lane-label lane-c"><span class="dot"></span><b>C端客户</b><span>前台</span></div>
+            <div class="cell lane-c">
+              <div class="step"><span class="step__no">02</span><b>一键注册 / 登录</b><p>微信授权或本机号码一键登录</p></div>
+            </div>
+            <div class="cell lane-c">
+              <div class="step"><span class="step__no">04</span><b>查看销售合同</b><p>确认无误，默认勾选《安心保服务协议》后去签署</p><span class="flag flag--see">客户可见</span></div>
+              <div class="step"><span class="step__no">05</span><b>实名认证</b><p>身份证 + 人脸识别</p></div>
+              <div class="step"><span class="step__no">07</span><b>签署单据</b><p>《销售合同》《预约提车单》手写签名</p></div>
+            </div>
+            <div class="cell lane-c">
+              <div class="step"><span class="step__no">10</span><b>确认交车</b><p>核对车辆后签署《确认提车单》</p><span class="flag flag--see">客户可见</span></div>
+            </div>
+            <div class="cell lane-c">
+              <div class="step"><span class="step__no">14</span><b>查看权益</b><p>权益发放详情（待发放/已到账），可跳转查看权益详情</p><span class="flag flag--gold">仅展示权益</span></div>
+            </div>
+          </div>
+
+          <!-- 安心买车平台 -->
+          <div class="lane-row" style="display:contents">
+            <div class="lane-label lane-p"><span class="dot"></span><b>安心买车</b><span>灵犀中台</span></div>
+            <div class="cell lane-p">
+              <div class="step"><span class="step__no">03</span><b>建档 · 关联订单</b><p>创建账户并绑定 4S店推送的购车订单</p></div>
+            </div>
+            <div class="cell lane-p">
+              <div class="step"><span class="step__no">06</span><b>实名核验</b><p>核验通过后开放签署</p></div>
+              <div class="step"><span class="step__no">08</span><b>电子存证</b><p>对签署单据做签名留痕与存证</p></div>
+            </div>
+            <div class="cell lane-p">
+              <div class="step"><span class="step__no">11</span><b>归集并提交理赔</b><p>收齐销售合同/预约提车单/确认提车单 + 销售发票，自动提交保险公司</p><span class="flag flag--hidden">客户不可见</span></div>
+            </div>
+            <div class="cell lane-p">
+              <div class="step"><span class="step__no">13</span><b>同步权益状态</b><p>接收放款回执，状态由“待发放”更新为“已到账”</p></div>
+            </div>
+          </div>
+
+          <!-- 4S店 -->
+          <div class="lane-row" style="display:contents">
+            <div class="lane-label lane-d"><span class="dot"></span><b>4S店</b><span>经销商</span></div>
+            <div class="cell lane-d">
+              <div class="step"><span class="step__no">01</span><b>录入订单 · 上传单据</b><p>上传销售合同与销售发票，生成签约链接推送给客户</p></div>
+              
+            </div>
+            <div class="cell lane-d cell--empty"></div>
+            <div class="cell lane-d">
+              <div class="step"><span class="step__no">09</span><b>交车 · 电子签章</b><p>准备车辆，现场完成交付</p><p>确认提车单签章</p><p>开具并上传发票</p></div>
+            </div>
+            <div class="cell lane-d cell--empty"></div>
+          </div>
+
+          <!-- 保险公司 -->
+          <div class="lane-row" style="display:contents">
+            <div class="lane-label lane-i"><span class="dot"></span><b>保险公司</b><span>后台</span></div>
+            <div class="cell lane-i cell--empty"></div>
+            <div class="cell lane-i cell--empty"></div>
+            <div class="cell lane-i cell--empty"></div>
+            <div class="cell lane-i">
+              <div class="step"><span class="step__no">12</span><b>受理 · 审核 · 放款</b><p>核验单据与发票后理赔放款 / 结算权益资金</p><span class="flag flag--hidden">客户不可见</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span class="item"><span class="sw" style="background:var(--teal)"></span>C端客户</span>
+        <span class="item"><span class="sw" style="background:var(--platform)"></span>安心买车平台</span>
+        <span class="item"><span class="sw" style="background:var(--dealer)"></span>4S店</span>
+        <span class="item"><span class="sw" style="background:var(--insurer)"></span>保险公司</span>
+        <span class="item"><span class="sw" style="background:#F0EBF7;border:1px solid #d7cbe9"></span>客户不可见（后台）</span>
+        <span class="item">① 数字 = 流程先后顺序</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Demo screens ===== -->
+<section class="block">
+  <div class="wrap">
+    <span class="eyebrow">主要节点 Demo 页</span>
+    <h2 class="h2">核心节点页面设计</h2>
+    <p class="lead">共 8 屏，覆盖四个核心节点。所有理赔/保险相关流程对客户隐藏，前台仅出现“安心保权益”。</p>
+
+    <!-- NODE 1 -->
+    <div class="node" id="node1">
+      <div class="node__head">
+        <div class="node__idx">1</div>
+        <div><h3>一键注册登录</h3><p>压缩进入门槛：从 4S店签约链接进入后，一键完成注册并自动关联购车订单。</p></div>
+      </div>
+      <div class="phones">
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="sc">
+              <div class="login-hero">
+                <svg class="logo" viewBox="0 0 48 48"><path d="M24 3 L41 9 V22 C41 34 34 42 24 45.5 C14 42 7 34 7 22 V9 Z" fill="var(--teal-tint)" stroke="var(--teal)" stroke-width="1.6"/><path d="M15.5 23.5 l6 6 l11 -13" fill="none" stroke="var(--teal)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h2>安心买车</h2>
+                <p>买车更安心 · 权益更省心</p>
+              </div>
+              <div class="pad" style="padding-top:0">
+                <div class="login-art"><svg class="ic"><use href="#i-car"/></svg></div>
+                <div class="phone-num">
+                  <div class="n">138 **** 8866</div>
+                  <div class="t">中国移动提供认证服务</div>
+                </div>
+              </div>
+            </div>
+            <div class="bar">
+              <button class="btn btn--pri btn--block">本机号码一键登录</button>
+              <div class="center" style="margin:12px 0 8px"><a class="link">使用其他手机号登录</a></div>
+              <div class="checkbox" style="justify-content:center"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><span>已阅读并同意 <a>《用户协议》</a><a>《隐私政策》</a></span></div>
+            </div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>登录页</b><span>运营商一键登录 / 微信授权，无需填写表单</span><span class="ctag ctag--see">客户可见</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- NODE 2 -->
+    <div class="node" id="node2">
+      <div class="node__head">
+        <div class="node__idx">2</div>
+        <div><h3>合同签署</h3><p>查看销售合同 → 默认勾选安心保服务协议 → 实名认证 → 手写签署《销售合同》《预约提车单》。安心保权益在此处首次露出。</p></div>
+      </div>
+      <div class="phones">
+
+        <!-- 2-1 contract -->
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="nav"><svg class="ic"><use href="#i-back"/></svg><b>销售合同确认</b></div>
+            <div class="sc"><div class="pad">
+              <div class="card">
+                <div class="card__hd"><svg class="ic"><use href="#i-doc"/></svg><b>新能源汽车销售合同</b><span class="badge">PDF</span></div>
+                <div class="kv"><span class="k">车型配置</span><span class="v">示例车型 长续航版</span></div>
+                <div class="kv"><span class="k">车架号 VIN</span><span class="v lat">LX****1A2B3C</span></div>
+                <div class="kv"><span class="k">购车人</span><span class="v">张 ××</span></div>
+                <div class="kv"><span class="k">经销商</span><span class="v">××汽车销售服务</span></div>
+                <div class="kv"><span class="k">合同金额</span><span class="v big num">¥185,800</span></div>
+                <div class="center" style="margin-top:8px"><a class="link">查看合同全文 ›</a></div>
+              </div>
+              <div class="reassure">
+                <svg class="ic"><use href="#i-shield"/></svg>
+                <div><b>已含安心保权益</b><span>签约即享购车补贴等多重权益</span></div>
+                <span class="amt num">¥3,000<span style="font-size:11px">起</span></span>
+              </div>
+              <div class="hint"><svg class="ic"><use href="#i-info"/></svg><span>请核对车型、车架号与金额，确认无误后再进入签署。</span></div>
+            </div></div>
+            <div class="bar">
+              <div class="checkbox" style="margin-bottom:12px"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><span>我已阅读并同意 <a>《安心保服务协议》</a>（默认勾选）</span></div>
+              <button class="btn btn--pri btn--block">确认无误，去签署</button>
+            </div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>① 销售合同确认</b><span>核对关键信息，默认勾选安心保服务协议</span></figcaption>
+        </figure>
+
+        <!-- 2-2 realname -->
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="nav"><svg class="ic"><use href="#i-back"/></svg><b>实名认证</b><span class="right">2 / 4</span></div>
+            <div class="sc"><div class="pad">
+              <p style="font-size:13.5px;color:var(--muted);margin-bottom:6px">为保障电子签署的法律效力，请先完成实名认证。</p>
+              <div class="card">
+                <div class="field"><span class="lbl">真实姓名</span><span class="val">张 ××</span></div>
+                <div class="field"><span class="lbl">身份证号</span><span class="val lat">110**** ******1234</span></div>
+              </div>
+              <div class="card">
+                <div class="card__hd"><svg class="ic"><use href="#i-face"/></svg><b>人脸识别</b></div>
+                <div class="facebox"><span class="ring"></span><svg class="ic"><use href="#i-face"/></svg></div>
+                <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px">请将面部置于框内，确保光线充足</p>
+              </div>
+              <div class="hint"><svg class="ic"><use href="#i-lock"/></svg><span>信息仅用于合同签署与权益核验，全程加密传输。</span></div>
+            </div></div>
+            <div class="bar"><button class="btn btn--pri btn--block">开始人脸识别</button></div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>② 实名认证</b><span>身份证 + 人脸识别，平台后台核验</span></figcaption>
+        </figure>
+
+        <!-- 2-3 sign list -->
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="nav"><svg class="ic"><use href="#i-back"/></svg><b>签署文件</b><span class="right">2 / 4</span></div>
+            <div class="sc"><div class="pad">
+              <div class="card" style="padding-top:6px;padding-bottom:6px">
+                <div class="docrow">
+                  <span class="docrow__ic"><svg class="ic"><use href="#i-shield"/></svg></span>
+                  <div><b>《安心保服务协议》</b><span>权益与服务条款</span></div>
+                  <span class="st"><span class="chip chip--done"><svg class="ic"><use href="#i-check"/></svg>已同意</span></span>
+                </div>
+                <div class="docrow">
+                  <span class="docrow__ic"><svg class="ic"><use href="#i-doc"/></svg></span>
+                  <div><b>《销售合同》</b><span>购车主合同</span></div>
+                  <span class="st"><span class="chip chip--pend">待签署</span><svg class="ic" style="color:#C5CECB"><use href="#i-chev"/></svg></span>
+                </div>
+                <div class="docrow">
+                  <span class="docrow__ic"><svg class="ic"><use href="#i-doc"/></svg></span>
+                  <div><b>《预约提车单》</b><span>预约提车凭证</span></div>
+                  <span class="st"><span class="chip chip--pend">待签署</span><svg class="ic" style="color:#C5CECB"><use href="#i-chev"/></svg></span>
+                </div>
+              </div>
+              <div class="note-block"><b>电子签约 · 安全存证</b>签署过程将进行签名留痕与可信存证，与纸质签署具备同等效力。</div>
+            </div></div>
+            <div class="bar"><button class="btn btn--pri btn--block">开始签署（2 份待签）</button></div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>③ 待签清单</b><span>协议已同意，集中签署销售合同与预约提车单</span></figcaption>
+        </figure>
+
+        <!-- 2-4 signature -->
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="nav"><svg class="ic"><use href="#i-back"/></svg><b>手写签名</b></div>
+            <div class="sc"><div class="pad">
+              <p class="sign-doc">正在签署 <b>《销售合同》</b>（1/2）</p>
+              <div class="card" style="padding:12px">
+                <div class="kv"><span class="k">签署人</span><span class="v">张 ××</span></div>
+                <div class="kv"><span class="k">签署时间</span><span class="v lat">2026-06-17 09:41</span></div>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin:14px 0 8px">请在下方区域内手写签名：</p>
+              <div class="sign-pad">
+                <svg viewBox="0 0 150 60"><path d="M8 42 C20 8 26 50 34 30 C40 16 46 44 54 32 C64 16 70 46 82 28 C92 14 104 40 118 24 C128 14 138 30 144 22" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <span class="ph">手写示例</span>
+              </div>
+              <div class="sign-tools"><a class="link">清除重写</a><span style="font-size:11.5px;color:var(--muted)">签名将应用于全部待签文件</span></div>
+            </div></div>
+            <div class="bar"><button class="btn btn--pri btn--block">确认签署</button></div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>④ 手写签名</b><span>一次签名应用于全部待签单据，平台完成存证</span></figcaption>
+        </figure>
+
+      </div>
+    </div>
+
+    <!-- NODE 3 -->
+    <div class="node" id="node3">
+      <div class="node__head">
+        <div class="node__idx">3</div>
+        <div><h3>确认交车</h3><p>到店核对车辆后签署《确认提车单》。签署即触发后台单据归集与理赔提交——这一步对客户完全透明。</p></div>
+      </div>
+      <div class="phones">
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="nav"><svg class="ic"><use href="#i-back"/></svg><b>确认交车</b><span class="right">3 / 4</span></div>
+            <div class="sc"><div class="pad">
+              <div class="card">
+                <div class="card__hd"><svg class="ic"><use href="#i-car"/></svg><b>您的爱车已就绪</b></div>
+                <div class="kv"><span class="k">提车门店</span><span class="v">××4S店 城南店</span></div>
+                <div class="kv"><span class="k">交车时间</span><span class="v lat">2026-06-17 10:00</span></div>
+                <div class="kv"><span class="k">车架号 VIN</span><span class="v lat">LX****1A2B3C</span></div>
+              </div>
+              <div class="card">
+                <div class="card__hd"><svg class="ic"><use href="#i-check"/></svg><b>交车核对清单</b></div>
+                <div class="docrow" style="padding:10px 0"><span class="docrow__ic" style="width:30px;height:30px;font-size:15px"><svg class="ic"><use href="#i-check"/></svg></span><div><b>车辆外观无损</b></div><span class="st"><span class="chip chip--done">已核对</span></span></div>
+                <div class="docrow" style="padding:10px 0"><span class="docrow__ic" style="width:30px;height:30px;font-size:15px"><svg class="ic"><use href="#i-check"/></svg></span><div><b>随车文件齐全</b></div><span class="st"><span class="chip chip--done">已核对</span></span></div>
+                <div class="docrow" style="padding:10px 0"><span class="docrow__ic" style="width:30px;height:30px;font-size:15px"><svg class="ic"><use href="#i-check"/></svg></span><div><b>钥匙 2 把</b></div><span class="st"><span class="chip chip--done">已核对</span></span></div>
+              </div>
+              <div class="hint"><svg class="ic"><use href="#i-shield"/></svg><span>签署《确认提车单》后，平台将自动为您提交安心保权益申请。</span></div>
+            </div></div>
+            <div class="bar"><button class="btn btn--pri btn--block">确认交车并签署《确认提车单》</button></div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>确认交车</b><span>核对车辆 → 签确认提车单（触发后台理赔，客户无感）</span><span class="ctag ctag--see">客户可见</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- NODE 4 -->
+    <div class="node" id="node4">
+      <div class="node__head">
+        <div class="node__idx">4</div>
+        <div><h3>权益发放</h3><p>客户端只展示权益状态与详情；理赔进度、保险公司等后台信息一律不暴露。状态在“待发放”与“已到账”之间流转。</p></div>
+      </div>
+      <div class="phones">
+
+        <!-- 4-1 benefit list -->
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb" style="color:#EAF4F2"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="bhero">
+              <div class="lbl">安心保权益 · 累计价值</div>
+              <div class="total num"><span class="c">¥</span>3,000</div>
+              <span class="st"><svg class="ic"><use href="#i-coin"/></svg>部分已到账 · 部分发放中</span>
+            </div>
+            <div class="timeline">
+              <div class="tl done"><span class="tl__dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>单据已提交</b><span class="lat">2026-06-17 10:05</span></div></div>
+              <div class="tl done"><span class="tl__dot"><svg class="ic"><use href="#i-check"/></svg></span><div><b>权益审核通过</b><span class="lat">2026-06-18</span></div></div>
+              <div class="tl now"><span class="tl__dot"></span><div><b>权益发放中</b><span>预计 1-3 个工作日陆续到账</span></div></div>
+            </div>
+            <div class="sc"><div class="pad" style="padding-top:14px">
+              <div class="benefit">
+                <span class="benefit__ic"><svg class="ic"><use href="#i-coin"/></svg></span>
+                <div class="mid"><b>购车现金补贴</b><span>打入支车宝账户</div>
+                <div class="end"><span class="v num">¥2,000</span><span class="chip chip--done"><svg class="ic"><use href="#i-check"/></svg>已到账</span></div>
+              </div>
+              <div class="benefit">
+                <span class="benefit__ic"><svg class="ic"><use href="#i-wrench"/></svg></span>
+                <div class="mid"><b>首年保养礼包</b><span>到店核销</span></div>
+                <div class="end"><span class="v num">¥600</span><span class="chip chip--pend">待发放</span></div>
+              </div>
+              <div class="benefit">
+                <span class="benefit__ic"><svg class="ic"><use href="#i-coin"/></svg></span>
+                <div class="mid"><b>充电 / 加油券</b><span>发放至账户</span></div>
+                <div class="end"><span class="v num">¥400</span><span class="chip chip--pend">待发放</span></div>
+              </div>
+              <div class="benefit">
+                <span class="benefit__ic teal"><svg class="ic"><use href="#i-road"/></svg></span>
+                <div class="mid"><b>道路救援（12个月）</b><span>全国通用</span></div>
+                <div class="end"><span class="chip chip--live">已生效</span></div>
+              </div>
+            </div></div>
+            <div class="bar"><a class="link" style="display:block;text-align:center;padding:6px">权益使用规则与说明 ›</a></div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>权益发放详情</b><span>状态 + 权益清单（待发放 / 已到账），不出现任何理赔信息</span><span class="ctag ctag--see">客户可见</span></figcaption>
+        </figure>
+
+        <!-- 4-2 benefit detail -->
+        <figure class="ph-wrap">
+          <div class="phone"><div class="screen">
+            <div class="sb"><span>9:41</span><span class="sb__r"><svg class="ic"><use href="#i-signal"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-batt"/></svg></span></div>
+            <div class="nav"><svg class="ic"><use href="#i-back"/></svg><b>权益详情</b></div>
+            <div class="sc"><div class="pad">
+              <div class="detail-amt">
+                <div style="font-size:13px;color:var(--muted);margin-bottom:4px">购车现金补贴</div>
+                <div class="v num"><span class="c">¥</span>2,000</div>
+                <span class="chip chip--done"><svg class="ic"><use href="#i-check"/></svg>已到账</span>
+              </div>
+              <div class="card">
+                <div class="kv"><span class="k">到账方式</span><span class="v">支车宝账户</div>
+                <div class="kv"><span class="k">到账时间</span><span class="v lat">2026-06-19 14:22</span></div>
+                <div class="kv"><span class="k">权益编号</span><span class="v lat">AXB20260617****</span></div>
+                <div class="kv"><span class="k">关联订单</span><span class="v lat">SO2026****8866</span></div>
+              </div>
+              <div class="note-block"><b>权益说明</b>购车现金补贴为安心保服务的核心权益之一，于权益审核通过后按约定方式发放；如对到账有疑问，可联系在线客服核实。</div>
+              <button class="btn btn--ghost btn--block" style="margin-top:14px">联系在线客服</button>
+            </div></div>
+            <div class="home"></div>
+          </div></div>
+          <figcaption class="cap"><b>权益详情（跳转页）</b><span>单项权益的到账方式、时间与编号</span></figcaption>
+        </figure>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ========== EXCEPTIONS ========== -->
+<section id="exception">
+  <div class="wrap">
+    <div class="eyebrow">异常流程处理（补充设计）</div>
+    <h2 class="sec-h">异常场景与处理方案</h2>
+    <p class="sec-sub">围绕签署、交付、理赔、发放四个环节补充异常分支。原则：阻断关键风险、状态可追溯、给用户明确的下一步指引，理赔判定细节不透出。</p>
+
+    <div class="exc-grid">
+
+      <div class="exc">
+        <div class="eh"><span class="estage">节点②</span><span class="tag red">认证</span></div>
+        <h4>一、实名认证失败</h4>
+        <div><span class="lbl">触发</span><div class="txt">人脸 / 活体多次不通过，或身份信息与运营商不一致。</div></div>
+        <div><span class="lbl">处理</span><div class="txt">同一证件限制重试次数；超限锁定并转<b>人工客服 / 线下到店核验</b>。认证未通过前签署入口置灰，合同不可签。</div></div>
+        <div class="ui"><b>提示：</b>认证未通过，请核对信息或稍后重试，连续失败可联系客服核验</div>
+      </div>
+
+      <div class="exc">
+        <div class="eh"><span class="estage">节点②③</span><span class="tag gray">签章</span></div>
+        <h4>二、4S 店超时未签章</h4>
+        <div><span class="lbl">触发</span><div class="txt">用户已签，4S 店在时限内未完成《销售合同》/ 两单签章。</div></div>
+        <div><span class="lbl">处理</span><div class="txt">状态停留「等待 4S 店签章」并显示倒计时；平台<b>自动催办</b>并推送 4S 店；超时升级至区域运营介入。单证未双签不进入下一节点。</div></div>
+        <div class="ui"><b>提示：</b>已提交，等待 4S 店签章（预计 24 小时内），我们已自动提醒门店</div>
+      </div>
+
+      <div class="exc">
+        <div class="eh"><span class="estage">节点③</span><span class="tag gray">发票</span></div>
+        <h4>三、发票未上传 / 信息不符</h4>
+        <div><span class="lbl">触发</span><div class="txt">4S 店未上传购车发票，或发票车型 / 金额 / 购买方与单证不一致。</div></div>
+        <div><span class="lbl">处理</span><div class="txt">系统对发票与两单<b>自动校验</b>；不一致则阻断「自动提交保司」，标记差异项退回 4S 店重传，校验通过后才放行。</div></div>
+        <div class="ui"><b>提示：</b>发票信息核验中，如有疑问平台将协调门店处理，无需重复操作</div>
+      </div>
+
+      <div class="exc">
+        <div class="eh"><span class="estage">全流程</span><span class="tag red">变更</span></div>
+        <h4>四、用户取消 / 退订</h4>
+        <div><span class="lbl">触发</span><div class="txt">交车前用户取消订单、与 4S 店终止交易或变更交易标的。</div></div>
+        <div><span class="lbl">处理</span><div class="txt">已签单证标记<b>作废</b>，权益包<b>未激活则回收</b>；车生活券若已发放按规则冻结 / 回收；后续不进入理赔流程并同步保司。</div></div>
+        <div class="ui"><b>提示：</b>订单已取消，关联单证与权益已失效</div>
+      </div>
+
+      <div class="exc">
+        <div class="eh"><span class="estage">全流程</span><span class="tag gray">系统</span></div>
+        <h4>五、网络异常 / 重复提交</h4>
+        <div><span class="lbl">触发</span><div class="txt">签署中断网、支付 / 提交重复点击、回调延迟。</div></div>
+        <div><span class="lbl">处理</span><div class="txt">签署支持<b>断点续签</b>，每份单证以单证号<b>幂等</b>提交，自动去重；状态以服务端为准，前端轮询 / 重连后恢复进度。</div></div>
+        <div class="ui"><b>提示：</b>网络不稳定，已为你保存签署进度，恢复后可继续</div>
+      </div>
+
+      <div class="exc">
+        <div class="eh"><span class="estage">节点④</span><span class="tag wait">到账</span></div>
+        <h4>六、保障权益到账失败</h4>
+        <div><span class="lbl">触发</span><div class="txt">收款账户错误 / 销户、通道异常导致代付失败。</div></div>
+        <div><span class="lbl">处理</span><div class="txt">状态保持「待发放」并标注<b>「打款失败，待重试」</b>；引导用户<b>核对 / 更换收款账户</b>，平台按周期自动重试并记录流水。</div></div>
+        <div class="ui"><b>提示：</b>保障金打款失败，请核对收款账户后我们将再次发放</div>
+      </div>
+
+      <div class="exc">
+        <div class="eh"><span class="estage">节点②</span><span class="tag red">合规</span></div>
+        <h4>七、未勾选安心保协议</h4>
+        <div><span class="lbl">触发</span><div class="txt">用户手动取消默认勾选的《安心保服务协议》。</div></div>
+        <div><span class="lbl">处理</span><div class="txt">允许取消但<b>明确告知放弃交付保障与权益</b>；可继续完成购车签署，权益包不发放，理赔授权不生成（对应方案责任免除第一条）。</div></div>
+        <div class="ui"><b>提示：</b>取消后将无法享受交车延期保障及车生活权益，确认放弃？</div>
+         <div class="ui"><b>  </b> </div>
+          <div class="ui"><b>  </b> </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b>安心买车</b> · 产品解决方案 </span>
+    <span>载体 H5 / 小程序 · 灵犀平台</span>
+  </div>
+</footer>
+
+</body>
+</html>
